@@ -575,3 +575,25 @@ statusline.config = {
 };
 ```
 
+## 🔥 More example
+
+You can check more complex components, per-window configuration, click handling etc. in the source file.
+
++ [plugin/bars.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/plugin/bars.lua#L37-L100)
+  Shows how to set up per-window statusline.
+
++ [lua/bars/statusline.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/statusline.lua)
+  Shows how to manage per-window configuration, set & reset the statusline of a window and rendering statusline.
+
++ [lua/bars/components/statusline.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/components/statusline.lua)
+  Shows how various components are made.
+
+--------------------
+
++ [lua/definitions/statusline.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/definitions/statusline.lua)
+  Shows type definitions for the statusline.
+
+--------------------
+
+Also available in Vimdoc, `:h bars.nvim-statusline`.
+
