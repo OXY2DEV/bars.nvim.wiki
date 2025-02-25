@@ -3,13 +3,13 @@
 >[!IMPORTANT]
 > As `statuscolumn` functions mostly the same as `statusline`, I will be skipping over the basics. So, check that out first if you are new.
 
-I recommend you try reading `:h 'statusline'` & `:h 'statuscolumn'` first as it would help you understand how they worm better.
+I recommend you try reading `:h 'statusline'` & `:h 'statuscolumn'` first as it would help you understand how they work better.
 
 ## 👀 Introduction
 
 <!-- TODO, image here, Default statusline -->
 
-The `statuscolumn` works pretty much like the `statusline` with a few extra catches.
+The `statuscolumn` works pretty much like the `statusline` with a few changes.
 
 You can also modify it's contents just like the statusline.
 
@@ -27,9 +27,9 @@ You can also modify it's contents just like the statusline.
 > vim.o.relativenumber = true;
 > 
 > --- This can cause the statuscolumn to look
-> --- wider than it is.
+> --- wider than it actually is.
 > --- > On 0.10, this can cause Neovim to crash
-> --- > when using click handlers when a higher
+> --- > when using click handlers if a higher
 > --- > value is used.
 > vim.o.numberwidth = 1;
 > ```
@@ -38,13 +38,13 @@ The statuscolumn is run **on every line** and thus there's no real advantage of 
 
 You will most likely use some `statuscolumn items` instead.
 
-## 📦 Statuscolumn item
+## 📦 Statuscolumn items
 
 <!-- TODO, image here, example -->
 
 Just like the statusline, the `statuscolumn` also has some statuscolumn items.
 
-You can get a functional statuscolumn quite easily,
+You can get a functional statuscolumn quite easily using these items,
 
 >[!IMPORTANT]
 > Make sure you have `number` enabled.
