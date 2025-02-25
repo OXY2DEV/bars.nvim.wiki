@@ -204,7 +204,6 @@ So, we will try making some simple components such as,
 - Fold
 - Signs
 - Separator
-- Border
 
 ### 🧩 Line number
 
@@ -244,6 +243,19 @@ statuscolumn.lnum = function (buffer, _, config)
     });
 end
 ```
+
+>[!TIP]
+> You can use the `__to_line` function that was shown above with this!
+>
+> ```lua
+>     return table.concat({
+>         set_hl(hl),
+>         "%@v:lua.__to_line@",
+>         string.rep(" ", #tostring(line_count) - #tostring(num)),
+>         num,
+>         "%X"
+>     });
+> ```
 
 Let's add this component to the configuration.
 
