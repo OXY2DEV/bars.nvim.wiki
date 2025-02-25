@@ -176,7 +176,7 @@ statusline.render = function ()
         end
     end
 
-    return statusline;
+    return _statusline;
 end
 
 --- Optional, setup function.
