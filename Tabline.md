@@ -191,20 +191,20 @@ tabline.config = {
 You can check more complex components, per-window configuration, click handling etc. in the source file.
 
 + [plugin/bars.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/plugin/bars.lua#L37-L100)
-  Shows how to set up per-window statuscolumn.
+  Shows how to set up per-window tabline.
 
-+ [lua/bars/statuscolumn.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/statuscolumn.lua)
-  Shows how to manage per-window configuration, set & reset the statusline of a window and rendering statuscolumn.
++ [lua/bars/tabline.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/tabline.lua)
+  Shows how to set up the tabline.
 
-+ [lua/bars/components/statuscolumn.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/components/statuscolumn.lua)
++ [lua/bars/components/tabline.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/components/tabline.lua)
   Shows how various components are made.
 
 --------------------
 
-+ [lua/definitions/statuscolumn.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/definitions/statuscolumn.lua)
-  Shows type definitions for the statuscolumn.
++ [lua/definitions/tabline.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/definitions/tabline.lua)
+  Shows type definitions for the tabline.
 
 --------------------
 
-Also available in Vimdoc, `:h bars.nvim-statuscolumn`.
+Also available in Vimdoc, `:h bars.nvim-tabline`.
 
