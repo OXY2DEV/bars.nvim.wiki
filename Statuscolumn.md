@@ -370,7 +370,7 @@ statuscolumn.folds = function (buffer, window, config)
 				config.open_text or ""
 			});
 		end
-	elseif vim.v.lnum == vim.api.nvim_buf_line_count(buffer) then
+	elseif info.level >= 1 and vim.v.lnum == vim.api.nvim_buf_line_count(buffer) then
 		--- Last line of a buffer.
 		_o = table.concat({
 			_o,
