@@ -425,28 +425,28 @@ By using `git` CLI we can get the current branch of a repository. For this we wi
 statusline.git_branch = function (_, window, config)
     --- Current working directory.
     ---@type string
-	local cwd;
+    local cwd;
 
     ---@type integer Current time(in nanoseconds.
     local now = vim.uv.hrtime();
 
-	vim.api.nvim_win_call(window, function ()
-		cwd = vim.fn.getcwd(window);
-	end);
+    vim.api.nvim_win_call(window, function ()
+        cwd = vim.fn.getcwd(window);
+    end);
 
     if type(cwd) ~= "string" then
         --- Couldn't find working
         --- directory.
         return "";
     elseif vim.g.__git_branch then
-		---@type integer
-		local before = vim.g.__branch_time or 0;
+        ---@type integer
+        local before = vim.g.__branch_time or 0;
 
         --- Only update every 100 milliseconds.
         --- 1 milliseconds = 1e⁶ nanoseconds
-		if now - before < (100 * 1e6) then
-			--- Not enough time has passed.
-			--- Use cached value.
+        if now - before < (100 * 1e6) then
+            --- Not enough time has passed.
+            --- Use cached value.
 
             return table.concat({
                 set_hl(config.hl),
@@ -456,7 +456,7 @@ statusline.git_branch = function (_, window, config)
                 vim.w[window].__git_branch,
                 " "
             });
-		end
+        end
     end
 
     local in_repo = vim.fn.system({
@@ -484,25 +484,25 @@ statusline.git_branch = function (_, window, config)
     --- Break the command output into lines.
     branch = vim.split(branch or "", "\n", { trimempty = true });
 
-	if not branch[1] then
-		return "";
-	elseif branch[1]:match("^fatal%:") then
-		return "";
-	elseif branch[1]:match("^error%:") then
-		return "";
-	else
+    if not branch[1] then
+        return "";
+    elseif branch[1]:match("^fatal%:") then
+        return "";
+    elseif branch[1]:match("^error%:") then
+        return "";
+    else
         vim.g.__git_branch = branch[1];
         vim.g.__branch_time = now;
 
-		return table.concat({
+        return table.concat({
             set_hl(config.hl),
 
             " ",
             config.icon or "",
             branch[1],
             " "
-		});
-	end
+        });
+    end
 end
 ```
 
