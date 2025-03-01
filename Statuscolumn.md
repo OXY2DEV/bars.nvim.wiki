@@ -330,112 +330,112 @@ Now, let's create the function itself.
 ---@param window integer
 ---@param config statuscolumn.folds
 statuscolumn.folds = function (buffer, window, config)
-	---@type integer
-	local window_handle = FFI.C.find_window_by_handle(window, nil);
-	---@type integer
-	local nlnum = math.min(vim.v.lnum + 1, vim.api.nvim_buf_line_count(buffer));
+    ---@type integer
+    local window_handle = FFI.C.find_window_by_handle(window, nil);
+    ---@type integer
+    local nlnum = math.min(vim.v.lnum + 1, vim.api.nvim_buf_line_count(buffer));
 
-	---@class fold_info
-	---
-	---@field start integer Start of the fold.
-	---@field level integer Level of the fold.
-	---@field llevel integer Highest level inside the fold.
-	---@field lines integer Number of lines a closed fold contains.
-	local info = FFI.C.fold_info(window_handle, vim.v.lnum);
-	---@type fold_info
-	local Ninfo = FFI.C.fold_info(window_handle, nlnum);
+    ---@class fold_info
+    ---
+    ---@field start integer Start of the fold.
+    ---@field level integer Level of the fold.
+    ---@field llevel integer Highest level inside the fold.
+    ---@field lines integer Number of lines a closed fold contains.
+    local info = FFI.C.fold_info(window_handle, vim.v.lnum);
+    ---@type fold_info
+    local Ninfo = FFI.C.fold_info(window_handle, nlnum);
 
-	local closed_fold = false;
+    local closed_fold = false;
 
-	vim.api.nvim_buf_call(buffer, function ()
-		closed_fold = vim.fn.foldclosed(vim.v.lnum) ~= -1;
-	end);
+    vim.api.nvim_buf_call(buffer, function ()
+        closed_fold = vim.fn.foldclosed(vim.v.lnum) ~= -1;
+    end);
 
-	local _o = "";
+    local _o = "";
 
-	if info.start == vim.v.lnum then
-		--- Start of a fold.
-		if closed_fold == true then
-			--- Closed fold.
-			_o = table.concat({
-				_o,
-				set_hl(config.close_hl),
-				config.close_text or ""
-			});
-		else
-			--- Open fold.
-			_o = table.concat({
-				_o,
-				set_hl(config.open_hl),
-				config.open_text or ""
-			});
-		end
-	elseif info.level >= 1 and vim.v.lnum == vim.api.nvim_buf_line_count(buffer) then
-		--- Last line of a buffer.
-		_o = table.concat({
-			_o,
-			set_hl(config.scope_end_hl),
-			config.scope_end_text or ""
-		});
-	elseif info.start ~= Ninfo.start then
-		--- Last line of a fold.
-		if Ninfo.level == 0 then
-			--- End of the fold.
-			_o = table.concat({
-				_o,
-				set_hl(config.scope_end_hl),
-				config.scope_end_text or ""
-			});
-		elseif info.level == Ninfo.level then
-			--- End of the fold.
-			---
-			--- Next line has a fold
-			--- whose level is >=
-			--- to this one.
-			_o = table.concat({
-				_o,
-				set_hl(config.scope_end_hl),
-				config.scope_end_text or ""
-			});
-		elseif info.level > Ninfo.level then
-			--- End of the fold.
-			---
-			--- Next line has a fold
-			--- whose level is >=
-			--- to this one.
-			_o = table.concat({
-				_o,
-				set_hl(config.scope_merge_hl),
-				config.scope_merge_text or ""
-			});
-		elseif info.level > 0 then
-			_o = table.concat({
-				_o,
-				set_hl(config.scope_hl),
-				config.scope_text or ""
-			});
-		else
-			_o = table.concat({
-				_o,
-				set_hl(config.fill_hl),
-				config.fill_text or ""
-			});
-		end
-	elseif info.level > 0 then
-		_o = table.concat({
-			_o,
-			set_hl(config.scope_hl),
-			config.scope_text or ""
-		});
-	else
-		_o = table.concat({
-			_o,
-			set_hl(config.fill_hl),
-			config.fill_text or ""
-		});
-	end
+    if info.start == vim.v.lnum then
+        --- Start of a fold.
+        if closed_fold == true then
+            --- Closed fold.
+            _o = table.concat({
+                _o,
+                set_hl(config.close_hl),
+                config.close_text or ""
+            });
+        else
+            --- Open fold.
+            _o = table.concat({
+                _o,
+                set_hl(config.open_hl),
+                config.open_text or ""
+            });
+        end
+    elseif info.level >= 1 and vim.v.lnum == vim.api.nvim_buf_line_count(buffer) then
+        --- Last line of a buffer.
+        _o = table.concat({
+            _o,
+            set_hl(config.scope_end_hl),
+            config.scope_end_text or ""
+        });
+    elseif info.start ~= Ninfo.start then
+        --- Last line of a fold.
+        if Ninfo.level == 0 then
+            --- End of the fold.
+            _o = table.concat({
+                _o,
+                set_hl(config.scope_end_hl),
+                config.scope_end_text or ""
+            });
+        elseif info.level == Ninfo.level then
+            --- End of the fold.
+            ---
+            --- Next line has a fold
+            --- whose level is >=
+            --- to this one.
+            _o = table.concat({
+                _o,
+                set_hl(config.scope_end_hl),
+                config.scope_end_text or ""
+            });
+        elseif info.level > Ninfo.level then
+            --- End of the fold.
+            ---
+            --- Next line has a fold
+            --- whose level is >=
+            --- to this one.
+            _o = table.concat({
+                _o,
+                set_hl(config.scope_merge_hl),
+                config.scope_merge_text or ""
+            });
+        elseif info.level > 0 then
+            _o = table.concat({
+                _o,
+                set_hl(config.scope_hl),
+                config.scope_text or ""
+            });
+        else
+            _o = table.concat({
+                _o,
+                set_hl(config.fill_hl),
+                config.fill_text or ""
+            });
+        end
+    elseif info.level > 0 then
+        _o = table.concat({
+            _o,
+            set_hl(config.scope_hl),
+            config.scope_text or ""
+        });
+    else
+        _o = table.concat({
+            _o,
+            set_hl(config.fill_hl),
+            config.fill_text or ""
+        });
+    end
 
-	 return _o;
+     return _o;
 end
 ```
 
@@ -521,9 +521,9 @@ Let's add some separators to our config!
 
 ```lua
 statuscolumn.config = {
-	{
-		kind = "separator"
-	},
+    {
+        kind = "separator"
+    },
     {
         kind = "signs"
     },
@@ -545,15 +545,15 @@ statuscolumn.config = {
         hl = "Special",
         rel_hl = "Comment"
     },
-	{
-		kind = "separator"
-	},
-	{
-		kind = "separator",
+    {
+        kind = "separator"
+    },
+    {
+        kind = "separator",
 
-		text = "▍",
-		hl = "Comment"
-	},
+        text = "▍",
+        hl = "Comment"
+    },
 };
 ```
 
