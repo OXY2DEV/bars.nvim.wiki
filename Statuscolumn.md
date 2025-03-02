@@ -7,8 +7,6 @@ I recommend you try reading `:h 'statusline'` & `:h 'statuscolumn'` first as it 
 
 ## 👀 Introduction
 
-<!-- TODO, image here, Default statusline -->
-
 The `statuscolumn` works pretty much like the `statusline` with a few changes.
 
 You can also modify it's contents just like the statusline.
@@ -40,7 +38,7 @@ You will most likely use some `statuscolumn items` instead.
 
 ## 📦 Statuscolumn items
 
-<!-- TODO, image here, example -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statuscolumn-example.png">
 
 Just like the statusline, the `statuscolumn` also has some statuscolumn items.
 
@@ -68,8 +66,6 @@ Let's break it down,
 | `▍`   | Border to separate the statuscolumn from the text. |
 
 ## 🎨 Colors
-
-<!-- TODO, image here, example -->
 
 Of course just like the `statusline`, we can also add *colors* to the statuscolumn.
 
@@ -116,7 +112,9 @@ We can create a start a click region by surrounding the function name(we use `v:
 
 We end the click region by using `%X`(or `%T`).
 
-## 💡 Function as statuscolumn
+## 💥 Creating a statuscolumn module
+
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statuscolumn-final.png">
 
 We set the statuscolumn just like the statusline.
 
@@ -207,6 +205,8 @@ So, we will try making some simple components such as,
 
 ### 🧩 Line number
 
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statuscolumn-lnum.png">
+
 First, let's tackle the main purpose of a `statuscolumn`. The line numbers!
 
 We will use a combination of relative line numbers & absolute line numbers.
@@ -272,6 +272,8 @@ statuscolumn.config = {
 ```
 
 ### 🧩 Folds
+
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statuscolumn-folds.png">
 
 Folding is one of my most-used feature of Vim(& Neovim). So, a fold column is quite helpful for me.
 
@@ -462,6 +464,8 @@ statuscolumn.config = {
 ```
 
 ### 🧩 Signs
+
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statuscolumn-signs.png">
 
 For signs, we will not do anything complicated.
 
