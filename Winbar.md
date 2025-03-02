@@ -17,7 +17,7 @@ You can also modify it's contents just like the statusline.
 
 ## 💡 Function as winbar
 
-<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.winbar-final.png">
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.winbar-node.png">
 
 We set the statuscolumn just like the statusline.
 
@@ -103,7 +103,7 @@ We will only be making a single component(as I couldn't find anything different)
 
 ### 🧩 Node
 
-<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.winbar-final.png">
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.winbar-node.png">
 
 Shows the tree-sitter node(and it's parents) under the cursor.
 
