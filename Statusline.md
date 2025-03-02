@@ -123,6 +123,8 @@ We are telling the statusline to run `_G.my_statusluine()` and show it's output 
 
 ## 💥 Creating a statusline module
 
+<!-- TODO, image here, Colored version -->
+
 You can *technically* just modify `my_statusluine` to show whatever you want but you might want to have parts that only show up on specific scenarios(e.g. `git branch`).
 
 So, it would be simpler to create a file that has all the necessary parts and logic for the statusline.
@@ -296,7 +298,7 @@ You can get a buffer's name using `nvim_buf_get_name()`. However, this is typica
 ---
 ---@field default bufname.opts
 ---@field custom bufname.opts[]
-
+---
 ---@class bufname.opts
 ---
 --- Pattern, only valid when inside
