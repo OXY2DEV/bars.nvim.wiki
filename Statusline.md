@@ -5,7 +5,7 @@
 
 ## 👀 Introduction
 
-<!-- TODO, image here, Default statusline -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statusline-example.png">
 
 Statusline in Vim(& `Neovim`) is the line/bar you see at the bottom of the window(sometimes above the `cmdline`).
 
@@ -21,7 +21,7 @@ You have successfully created a custom statusline.
 
 ## 📦 Statusline item
 
-<!-- TODO, image here, example -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statusline-example.png">
 
 As cool as it is to have some text in your statusline, it's not very *functional*.
 
@@ -62,7 +62,7 @@ As you can see, by defining a few *placeholders* we can have a functional status
 
 ## 🎨 Colors
 
-<!-- TODO, image here, Colored version -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statusline-example_2.png">
 
 Functionality aside our statusline looks kinda *bland* 🤢.
 
@@ -123,7 +123,7 @@ We are telling the statusline to run `_G.my_statusluine()` and show it's output 
 
 ## 💥 Creating a statusline module
 
-<!-- TODO, image here, Colored version -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statusline-final.png">
 
 You can *technically* just modify `my_statusluine` to show whatever you want but you might want to have parts that only show up on specific scenarios(e.g. `git branch`).
 
@@ -215,7 +215,7 @@ So, we will try making some simple components such as,
 
 ### 🧩 Mode indicator
 
-<!-- TODO, Add image, mode indicator. -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statusline-mode.png">
 
 We can get the current mode using `nvim_get_mode()`.
 
@@ -287,7 +287,7 @@ statusline.config = {
 
 ### 🧩 Buffer name
 
-<!-- TODO, Add image, bufname. -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statusline-bufname.png">
 
 You can get a buffer's name using `nvim_buf_get_name()`. However, this is typically the *absolute path* of a file so, we need to modify it a bit.
 
@@ -410,7 +410,7 @@ statusline.config = {
 
 ### 🧩 Git branch
 
-<!-- TODO, image here, Colored version -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statusline-git.png">
 
 By using `git` CLI we can get the current branch of a repository. For this we will use `getcwd()` to the repository and then run a shell command(via `system()`) to get the branch.
 
@@ -526,6 +526,8 @@ statusline.config = {
 ```
 
 ### 🧩 Ruler
+
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.statusline-ruler.png">
 
 Okay, final part!
 
