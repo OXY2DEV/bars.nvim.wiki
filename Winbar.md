@@ -108,6 +108,14 @@ Shows the tree-sitter node(and it's parents) under the cursor.
 > So, this has been implemented via `tree-sitter` instead.
 
 ```lua
+---@class winbar.node
+---
+---@field kind "node"
+
+---@param buffer integer
+---@param window integer
+---@param config winbar.node
+---@return string
 winbar.node = function (buffer, window, config)
     ---@type boolean, table
     local parser_available, parser = pcall(vim.treesitter.get_parser, buffer);
@@ -146,11 +154,7 @@ winbar.node = function (buffer, window, config)
     local _o = "";
 
     while node do
-        if _o then
-            _o = _o .. " → ";
-        end
-
-        _o = _o .. node:type();
+        _o = node:type() .. (_o ~= "" and " → " or "") .. _o;
         node = node:parent();
     end
 
