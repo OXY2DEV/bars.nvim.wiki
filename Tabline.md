@@ -7,6 +7,8 @@ I recommend you try reading `:h 'statusline'` & `:h 'tabline'` first as it would
 
 ## 👀 Introduction
 
+<!-- TODO, image here, Colored version -->
+
 The tabline is the bar at the top of Neovim. It typically shows opened tabs.
 
 So, we will keep it simple.
@@ -80,6 +82,8 @@ So, we will try making some simple components such as,
 - Separator
 
 ### 🧩 Tabs
+
+<!-- TODO, image here, Colored version -->
 
 To keep things simple, we will just show the tab number and make it *clickable*.
 
