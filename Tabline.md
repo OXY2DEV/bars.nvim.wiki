@@ -7,7 +7,7 @@ I recommend you try reading `:h 'statusline'` & `:h 'tabline'` first as it would
 
 ## 👀 Introduction
 
-<!-- TODO, image here, Colored version -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.tabline-default.png">
 
 The tabline is the bar at the top of Neovim. It typically shows opened tabs.
 
@@ -16,6 +16,8 @@ So, we will keep it simple.
 > It also doesn't have anything similar to `statusline items`.
 
 ## 💥 Creating a tabline module
+
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.tabline-tabs.png">
 
 Let's create a `tabline.lua` file with the following contents,
 
@@ -83,7 +85,7 @@ So, we will try making some simple components such as,
 
 ### 🧩 Tabs
 
-<!-- TODO, image here, Colored version -->
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.tabline-tabs.png">
 
 To keep things simple, we will just show the tab number and make it *clickable*.
 
