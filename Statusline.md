@@ -410,6 +410,8 @@ statusline.config = {
 
 ### 🧩 Git branch
 
+<!-- TODO, image here, Colored version -->
+
 By using `git` CLI we can get the current branch of a repository. For this we will use `getcwd()` to the repository and then run a shell command(via `system()`) to get the branch.
 
 ```lua
