@@ -15,7 +15,7 @@ You can also modify it's contents just like the statusline.
 :set winbar=Hi!
 ```
 
-## 💡 Function as winbar
+## 💥 Creating a winbar module
 
 <img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/wiki/bars.winbar-node.png">
 
