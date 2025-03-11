@@ -10,12 +10,12 @@ The relevant files are shown below,
 ├── 📂 lua
 │   ├── 📂 bars
 │   │   ├── 📂 components
-│   │   │   ├── 📄 //////////////
+│   │   │   ├── 📄 ////////////////
 │   │   │   ├── 📄 statusline.lua      # Components
 │   │   │   ├── 📄 ///////////
 │   │   │   └── 📄 //////////
 │   │   ├── 📄 global.lua              # Click functions
-│   │   ├── 📄 //////////////
+│   │   ├── 📄 ////////////////
 │   │   ├── 📄 statusline.lua          # Statusline module
 │   │   ├── 📄 ///////////
 │   │   ├── 📄 utils.lua               # Utilities
@@ -23,7 +23,7 @@ The relevant files are shown below,
 │   ├── 📄 ////////
 │   └── 📂 definitions
 │       ├── 📄 ////////
-│       ├── 📄 //////////////
+│       ├── 📄 ////////////////
 │       ├── 📄 statusline.lua          # Type definitions
 │       ├── 📄 ///////////
 │       └── 📄 //////////
