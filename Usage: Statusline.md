@@ -75,409 +75,409 @@ Default configuration is given below,
 ```lua
 ---@type statusline.config
 statusline.config = {
-	ignore_filetypes = {},
-	ignore_buftypes = {},
-
-	default = {
-		---|fS "Default configuration"
-
-		components = {
-			{
-				kind = "mode",
-
-				compact = function (_, window)
-					if window ~= vim.api.nvim_get_current_win() then
-						return true;
-					else
-						return vim.api.nvim_win_get_width(window) < math.ceil(vim.o.columns * 0.5);
-					end
-				end,
-
-				---|fS "Mode configuration"
+    ignore_filetypes = {},
+    ignore_buftypes = {},
+
+    default = {
+        ---|fS "Default configuration"
+
+        components = {
+            {
+                kind = "mode",
+
+                compact = function (_, window)
+                    if window ~= vim.api.nvim_get_current_win() then
+                        return true;
+                    else
+                        return vim.api.nvim_win_get_width(window) < math.ceil(vim.o.columns * 0.5);
+                    end
+                end,
+
+                ---|fS "Mode configuration"
 
-				default = {
-					padding_left = " ",
-					padding_right = " ",
-
-					icon = " ",
-
-					hl = "Color8R",
-				},
-
-				["^n"] = { text = "Normal" },
-
-				["^t"] = { text = "Terminal" },
-
-				["^v$"] = {
-					icon = "󰸿 ",
-					text = "Visual",
-
-					hl = "Color9R",
-				},
-				["^V$"]    = {
-					icon = "󰹀 ",
-					text = "Visual",
-
-					hl = "Color7R",
-				},
-				["^$"]   = {
-					icon = "󰸽 ",
-					text = "Visual",
-
-					hl = "Color2R",
-				},
-
-				["^s$"]    = {
-					icon = "󰕠 ",
-					text = "Select",
-
-					hl = "Color9R",
-				},
-				["^S$"]    = {
-					icon = "󰕞 ",
-					text = "Select",
-
-					hl = "Color7R",
-				},
-				["^$"]   = {
-					icon = " ",
-					text = "Select",
-
-					hl = "Color2R",
-				},
-
-				["^i$"]    = {
-					icon = " ",
-					text = "Insert",
-
-					hl = "Color10R",
-				},
-				["^ic$"]   = {
-					icon = " ",
-					text = "Completion",
-
-					hl = "Color10R",
-				},
-				["^ix$"]   = {
-					text = "Inser8",
-
-					hl = "Color10R",
-				},
-
-				["^R$"]    = {
-					icon = " ",
-					text = "Replace",
-
-					hl = "Color8R",
-				},
-				["^Rc$"]   = {
-					icon = " ",
-					text = "Completion",
-
-					hl = "Color8R",
-				},
-
-				["^c"]    = {
-					icon = " ",
-					text = "Command",
-
-					hl = "Color4R",
-				},
-
-				["^r"] = { text = "Prompt" },
-
-				["^%!"] = {
-					icon = " ",
-					text = "Shell",
-
-					hl = "Color4R"
-				},
-
-				---|fE
-			},
-			{ kind = "section", hl = "Normal" },
-			{
-				kind = "bufname",
-				condition = function (_, win)
-					return vim.api.nvim_win_get_width(win) >= 42;
-				end,
-
-				max_len = 25,
-
-				default = {
-					padding_left = " ",
-					padding_right = " ",
-
-					icon = "",
-					nomodifiable_icon_hl = "Color1B",
-					nomodifiable_icon = "󰌾 ",
-					icon_hl = {
-						"Color0B",
-						"Color1B", "Color2B", "Color3B",
-						"Color4B", "Color5B", "Color6B",
-					},
-
-					-- corner_left_hl = "Normal",
-					-- corner_right_hl = "Normal",
-					hl = "Layer1"
-				},
-
-				["^$"] = {
-					icon = "󰂵 ",
-					text = "New file",
-
-					hl = "Layer0"
-				},
-
-				["^fish"] = {
-					icon = "󰐂 ",
-				},
-			},
-			{ kind = "section", hl = "Normal" },
-			{
-				kind = "diagnostics",
-				default_mode = 5,
-
-				padding_left = " ",
-				padding_right = " ",
-
-				empty_icon = "󰂓 ",
-				empty_hl = "Comment",
-
-				error_icon = "󰅙 ",
-				error_hl = "DiagnosticError",
-
-				warn_icon = "󰀦 ",
-				warn_hl = "DiagnosticWarn",
-
-				hint_icon = "󰁨 ",
-				hint_hl = "DiagnosticHint",
-
-				info_icon = "󰁤 ",
-				info_hl = "DiagnosticInfo"
-			},
-			{ kind = "empty", hl = "Normal" },
-			{
-				kind = "branch",
-				condition = function (_, win)
-					return win == vim.api.nvim_get_current_win();
-				end,
-
-				default = {
-					padding_left = " ",
-					padding_right = " ",
-					icon = "󰊢 ",
-
-					hl = "Color0"
-				}
-			},
-			{
-				kind = "ruler",
-				mode = function ()
-					local mode = vim.api.nvim_get_mode().mode;
-					local visual_modes = { "v", "V", "" };
-
-					return vim.list_contains(visual_modes, mode) and "visual" or "normal";
-				end,
-
-				default = {
-					padding_left = " ",
-					padding_right = " ",
-					icon = " ",
-
-					separator = "  ",
-
-					hl = "Color1R"
-				},
-
-				visual = {
-					icon = " ",
-
-					hl = "Color6R"
-				}
-			}
-		}
-
-		---|fE
-	},
-	["help"] = {
-		---|fS "Help statusline"
-
-		condition = function (buffer)
-			return vim.bo[buffer].buftype == "help";
-		end,
-		components = {
-			{ kind = "empty", hl = "Normal" },
-			{
-				kind = "mode",
-
-				---|fS "Mode configuration"
-
-				default = {
-					padding_left = " ",
-					padding_right = " ",
-
-					icon = " ",
-
-					hl = "Color8R",
-				},
-
-				["^n"] = { text = "Normal" },
-
-				["^t"] = { text = "Terminal" },
-
-				["^v$"] = {
-					icon = "󰸿 ",
-					text = "Visual",
-
-					hl = "Color9R",
-				},
-				["^V$"]    = {
-					icon = "󰹀 ",
-					text = "Visual",
-
-					hl = "Color7R",
-				},
-				["^$"]   = {
-					icon = "󰸽 ",
-					text = "Visual",
-
-					hl = "Color2R",
-				},
-
-				["^s$"]    = {
-					icon = "󰕠 ",
-					text = "Select",
-
-					hl = "Color9R",
-				},
-				["^S$"]    = {
-					icon = "󰕞 ",
-					text = "Select",
-
-					hl = "Color4R",
-				},
-				["^$"]   = {
-					icon = " ",
-					text = "Select",
-
-					hl = "Color9R",
-				},
-
-				["^i$"]    = {
-					icon = " ",
-					text = "Insert",
-
-					hl = "Color10R",
-				},
-				["^ic$"]   = {
-					icon = " ",
-					text = "Completion",
-
-					hl = "Color10R",
-				},
-				["^ix$"]   = {
-					text = "Inser8",
-
-					hl = "Color10R",
-				},
-
-				["^R$"]    = {
-					icon = " ",
-					text = "Replace",
-
-					hl = "Color8R",
-				},
-				["^Rc$"]   = {
-					icon = " ",
-					text = "Completion",
-
-					hl = "Color8R",
-				},
-
-				["^c"]    = {
-					icon = " ",
-					text = "Command",
-
-					hl = "Color4R",
-				},
-
-				["^r"] = { text = "Prompt" },
-
-				["^%!"] = {
-					icon = " ",
-					text = "Shell",
-
-					hl = "Color4R"
-				},
-
-				---|fE
-			},
-			{
-				kind = "ruler",
-				condition = function ()
-					local mode = vim.api.nvim_get_mode().mode;
-					local visual_modes = { "v", "V", "" };
-
-					return vim.list_contains(visual_modes, mode);
-				end,
-
-				default = {
-					padding_left = " ",
-					padding_right = " ",
-					icon = " ",
-
-					separator = "  ",
-
-					hl = "Color6R"
-				},
-
-				visual = {
-					icon = " ",
-
-					hl = "Color6R"
-				}
-			},
-			{
-				kind = "bufname",
-				condition = function (_, win)
-					return vim.api.nvim_win_get_width(win) >= 42;
-				end,
-
-				default = {
-					padding_left = " ",
-					padding_right = " ",
-
-					icon = "",
-					nomodifiable_icon_hl = "Color1B",
-					nomodifiable_icon = "󰌾 ",
-					icon_hl = {
-						"Color0B",
-						"Color1B", "Color2B", "Color3B",
-						"Color4B", "Color5B", "Color6B",
-					},
-
-					-- corner_left_hl = "Normal",
-					-- corner_right_hl = "Normal",
-					hl = "Layer1"
-				},
-
-				["^$"] = {
-					icon = "󰂵 ",
-					text = "New file",
-
-					hl = "Layer0"
-				},
-
-				["^fish"] = {
-					icon = "󰐂 ",
-			},
-			},
-			{ kind = "empty", hl = "Normal" },
-		}
-
-		---|fE
-	}
+                default = {
+                    padding_left = " ",
+                    padding_right = " ",
+
+                    icon = " ",
+
+                    hl = "Color8R",
+                },
+
+                ["^n"] = { text = "Normal" },
+
+                ["^t"] = { text = "Terminal" },
+
+                ["^v$"] = {
+                    icon = "󰸿 ",
+                    text = "Visual",
+
+                    hl = "Color9R",
+                },
+                ["^V$"]    = {
+                    icon = "󰹀 ",
+                    text = "Visual",
+
+                    hl = "Color7R",
+                },
+                ["^$"]   = {
+                    icon = "󰸽 ",
+                    text = "Visual",
+
+                    hl = "Color2R",
+                },
+
+                ["^s$"]    = {
+                    icon = "󰕠 ",
+                    text = "Select",
+
+                    hl = "Color9R",
+                },
+                ["^S$"]    = {
+                    icon = "󰕞 ",
+                    text = "Select",
+
+                    hl = "Color7R",
+                },
+                ["^$"]   = {
+                    icon = " ",
+                    text = "Select",
+
+                    hl = "Color2R",
+                },
+
+                ["^i$"]    = {
+                    icon = " ",
+                    text = "Insert",
+
+                    hl = "Color10R",
+                },
+                ["^ic$"]   = {
+                    icon = " ",
+                    text = "Completion",
+
+                    hl = "Color10R",
+                },
+                ["^ix$"]   = {
+                    text = "Inser8",
+
+                    hl = "Color10R",
+                },
+
+                ["^R$"]    = {
+                    icon = " ",
+                    text = "Replace",
+
+                    hl = "Color8R",
+                },
+                ["^Rc$"]   = {
+                    icon = " ",
+                    text = "Completion",
+
+                    hl = "Color8R",
+                },
+
+                ["^c"]    = {
+                    icon = " ",
+                    text = "Command",
+
+                    hl = "Color4R",
+                },
+
+                ["^r"] = { text = "Prompt" },
+
+                ["^%!"] = {
+                    icon = " ",
+                    text = "Shell",
+
+                    hl = "Color4R"
+                },
+
+                ---|fE
+            },
+            { kind = "section", hl = "Normal" },
+            {
+                kind = "bufname",
+                condition = function (_, win)
+                    return vim.api.nvim_win_get_width(win) >= 42;
+                end,
+
+                max_len = 25,
+
+                default = {
+                    padding_left = " ",
+                    padding_right = " ",
+
+                    icon = "",
+                    nomodifiable_icon_hl = "Color1B",
+                    nomodifiable_icon = "󰌾 ",
+                    icon_hl = {
+                        "Color0B",
+                        "Color1B", "Color2B", "Color3B",
+                        "Color4B", "Color5B", "Color6B",
+                    },
+
+                    -- corner_left_hl = "Normal",
+                    -- corner_right_hl = "Normal",
+                    hl = "Layer1"
+                },
+
+                ["^$"] = {
+                    icon = "󰂵 ",
+                    text = "New file",
+
+                    hl = "Layer0"
+                },
+
+                ["^fish"] = {
+                    icon = "󰐂 ",
+                },
+            },
+            { kind = "section", hl = "Normal" },
+            {
+                kind = "diagnostics",
+                default_mode = 5,
+
+                padding_left = " ",
+                padding_right = " ",
+
+                empty_icon = "󰂓 ",
+                empty_hl = "Comment",
+
+                error_icon = "󰅙 ",
+                error_hl = "DiagnosticError",
+
+                warn_icon = "󰀦 ",
+                warn_hl = "DiagnosticWarn",
+
+                hint_icon = "󰁨 ",
+                hint_hl = "DiagnosticHint",
+
+                info_icon = "󰁤 ",
+                info_hl = "DiagnosticInfo"
+            },
+            { kind = "empty", hl = "Normal" },
+            {
+                kind = "branch",
+                condition = function (_, win)
+                    return win == vim.api.nvim_get_current_win();
+                end,
+
+                default = {
+                    padding_left = " ",
+                    padding_right = " ",
+                    icon = "󰊢 ",
+
+                    hl = "Color0"
+                }
+            },
+            {
+                kind = "ruler",
+                mode = function ()
+                    local mode = vim.api.nvim_get_mode().mode;
+                    local visual_modes = { "v", "V", "" };
+
+                    return vim.list_contains(visual_modes, mode) and "visual" or "normal";
+                end,
+
+                default = {
+                    padding_left = " ",
+                    padding_right = " ",
+                    icon = " ",
+
+                    separator = "  ",
+
+                    hl = "Color1R"
+                },
+
+                visual = {
+                    icon = " ",
+
+                    hl = "Color6R"
+                }
+            }
+        }
+
+        ---|fE
+    },
+    ["help"] = {
+        ---|fS "Help statusline"
+
+        condition = function (buffer)
+            return vim.bo[buffer].buftype == "help";
+        end,
+        components = {
+            { kind = "empty", hl = "Normal" },
+            {
+                kind = "mode",
+
+                ---|fS "Mode configuration"
+
+                default = {
+                    padding_left = " ",
+                    padding_right = " ",
+
+                    icon = " ",
+
+                    hl = "Color8R",
+                },
+
+                ["^n"] = { text = "Normal" },
+
+                ["^t"] = { text = "Terminal" },
+
+                ["^v$"] = {
+                    icon = "󰸿 ",
+                    text = "Visual",
+
+                    hl = "Color9R",
+                },
+                ["^V$"]    = {
+                    icon = "󰹀 ",
+                    text = "Visual",
+
+                    hl = "Color7R",
+                },
+                ["^$"]   = {
+                    icon = "󰸽 ",
+                    text = "Visual",
+
+                    hl = "Color2R",
+                },
+
+                ["^s$"]    = {
+                    icon = "󰕠 ",
+                    text = "Select",
+
+                    hl = "Color9R",
+                },
+                ["^S$"]    = {
+                    icon = "󰕞 ",
+                    text = "Select",
+
+                    hl = "Color4R",
+                },
+                ["^$"]   = {
+                    icon = " ",
+                    text = "Select",
+
+                    hl = "Color9R",
+                },
+
+                ["^i$"]    = {
+                    icon = " ",
+                    text = "Insert",
+
+                    hl = "Color10R",
+                },
+                ["^ic$"]   = {
+                    icon = " ",
+                    text = "Completion",
+
+                    hl = "Color10R",
+                },
+                ["^ix$"]   = {
+                    text = "Inser8",
+
+                    hl = "Color10R",
+                },
+
+                ["^R$"]    = {
+                    icon = " ",
+                    text = "Replace",
+
+                    hl = "Color8R",
+                },
+                ["^Rc$"]   = {
+                    icon = " ",
+                    text = "Completion",
+
+                    hl = "Color8R",
+                },
+
+                ["^c"]    = {
+                    icon = " ",
+                    text = "Command",
+
+                    hl = "Color4R",
+                },
+
+                ["^r"] = { text = "Prompt" },
+
+                ["^%!"] = {
+                    icon = " ",
+                    text = "Shell",
+
+                    hl = "Color4R"
+                },
+
+                ---|fE
+            },
+            {
+                kind = "ruler",
+                condition = function ()
+                    local mode = vim.api.nvim_get_mode().mode;
+                    local visual_modes = { "v", "V", "" };
+
+                    return vim.list_contains(visual_modes, mode);
+                end,
+
+                default = {
+                    padding_left = " ",
+                    padding_right = " ",
+                    icon = " ",
+
+                    separator = "  ",
+
+                    hl = "Color6R"
+                },
+
+                visual = {
+                    icon = " ",
+
+                    hl = "Color6R"
+                }
+            },
+            {
+                kind = "bufname",
+                condition = function (_, win)
+                    return vim.api.nvim_win_get_width(win) >= 42;
+                end,
+
+                default = {
+                    padding_left = " ",
+                    padding_right = " ",
+
+                    icon = "",
+                    nomodifiable_icon_hl = "Color1B",
+                    nomodifiable_icon = "󰌾 ",
+                    icon_hl = {
+                        "Color0B",
+                        "Color1B", "Color2B", "Color3B",
+                        "Color4B", "Color5B", "Color6B",
+                    },
+
+                    -- corner_left_hl = "Normal",
+                    -- corner_right_hl = "Normal",
+                    hl = "Layer1"
+                },
+
+                ["^$"] = {
+                    icon = "󰂵 ",
+                    text = "New file",
+
+                    hl = "Layer0"
+                },
+
+                ["^fish"] = {
+                    icon = "󰐂 ",
+            },
+            },
+            { kind = "empty", hl = "Normal" },
+        }
+
+        ---|fE
+    }
 };
 ```
 
