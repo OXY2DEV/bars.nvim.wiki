@@ -2,7 +2,7 @@
 
 Usage guide for the Statuscolumn module.
 
-The relevant files are shown below
+The relevant files are shown below,
 
 ```txt
 📂 bars.nvim
