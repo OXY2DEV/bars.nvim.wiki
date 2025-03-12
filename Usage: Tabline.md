@@ -1,6 +1,6 @@
-# 🚀 Usage: Statuscolumn
+# 🚀 Usage: Tabline
 
-Usage guide for the Statuscolumn module.
+Usage guide for the tabline module.
 
 The relevant files are shown below,
 
@@ -226,6 +226,12 @@ Empty space.
 
 List of open tabs.
 
+>[!TIP]
+> This supports mouse clicks!
+>
+> `global.__tab_from_increase()` & `global.__tab_from_decrease()` are used for left/right navigation.
+> `%<n>T` for switching to tabs.
+
 <details>
     <summary>See type definition</summary>
 
@@ -390,6 +396,12 @@ List of open tabs.
 ### 💡 Buffer list(bufs)
 
 List of open buffers
+
+>[!TIP]
+> This has mouse support!
+>
+> `global.__buf_from_increase()` & `global.__buf_from_decrease()` are used for left/right navigation.
+> `global.__tabline_to_buf["B<n>"]` for switching to buffers.
 
 <details>
     <summary>See type definition</summary>

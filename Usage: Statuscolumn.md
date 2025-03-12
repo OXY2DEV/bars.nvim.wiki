@@ -1,6 +1,6 @@
 # 🚀 Usage: Statuscolumn
 
-Usage guide for the Statuscolumn module.
+Usage guide for the statuscolumn module.
 
 The relevant files are shown below,
 
@@ -285,6 +285,11 @@ By default, `bars.nvim` ships with a bunch of components. These components are,
 ### 💡 Line number(lnum)
 
 Shows the line number.
+
+>[!TIP]
+> This has mouse click support.
+>
+> `global.__goto_lnum()` is used for going to line.
 
 <details>
     <summar>See type definition</summary>

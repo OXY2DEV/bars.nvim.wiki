@@ -676,6 +676,11 @@ Shows the buffer's name.
 
 Shows the diagnostic count for different alert level(s).
 
+>[!TIP]
+> This has mouse click support.
+>
+> `global.__change_diagnostic_state()` is used for going to line.
+
 <details>
     <summary>See type definition</summary>
 
