@@ -1,6 +1,8 @@
 # Bars.nvim
 
-<img src="https://github.com/OXY2DEV/bars.nvim/tree/images/v2/wiki/bars.gif">
+<img src="https://github.com/OXY2DEV/bars.nvim/blob/images/v2/repo/bars-kanagawa.png">
+
+<i align="center">The simplest bars & lines plugin you will ever see</i>
 
 ## Guide
 
