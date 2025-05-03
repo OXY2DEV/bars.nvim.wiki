@@ -1,5 +1,9 @@
 # 🚀 Usage: Statuscolumn
 
+>[!TIP]
+> You can disable this module for a buffer via `vim.b[buffer].bars_statuscolumn = false`.
+> You can also disable this module for a window via `vim.w[buffer].bars_statuscolumn = false`.
+
 Usage guide for the statuscolumn module.
 
 The relevant files are shown below,
