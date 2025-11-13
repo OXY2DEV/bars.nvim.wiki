@@ -17,7 +17,7 @@ The statuscolumn can be configured via `require("bars").setup({ statuscolumn = {
 
 The configuration table has the following structure.
 
-```lua from: ../lua/bars/types/statuscolumn.lua class: statuscolumn.config
+```lua $STC: ../lua/bars/types/statuscolumn.lua,from: $STC class: statuscolumn.config
 --- Configuration table for the statuscolumn.
 ---@class statuscolumn.config
 ---
@@ -32,14 +32,199 @@ The configuration table has the following structure.
 ---@field [string] statuscolumn.style Named style.
 ```
 
-<!-- ```lua eval: require("bars.statuscolumn").config -->
-<!-- ``` -->
+The default configuration is given below,
+
+```lua $TSTC: ../lua/bars/statuscolumn.lua, from: $TSTC var: statuscolumn.config
+statuscolumn.config = {
+	force_attach = {},
+
+	ignore_filetypes = { "blink-cmp-menu" },
+	ignore_buftypes = { "help", "quickfix" },
+
+	condition = function (buffer)
+		local ft, bt = vim.bo[buffer].ft, vim.bo[buffer].bt;
+
+		if bt == "nofile" and ft == "query" then
+			--- Buffer for `:InspectTree`
+			return true;
+		elseif bt == "nofile" then
+			--- Normal nofile buffer.
+			return false;
+		else
+			return true;
+		end
+	end,
+
+	default = {
+		components = {
+			---|fS
+
+			{
+				kind = "empty",
+				width = 1,
+
+				hl = "LineNr"
+			},
+			{
+				kind = "signs",
+				hl = "LineNr",
+
+				filter = function (buffer, namespaces, _, _, _, details)
+					---@type string
+					local mode = vim.api.nvim_get_mode().mode;
+					local name = namespaces[details.ns_id] or "";
+
+					if package.loaded["markview"] and vim.bo[buffer].ft == "markdown" then
+						--- On markdown files when on normal
+						--- mode only show markview signs.
+						if mode == "n" then
+							return string.match(name, "^markview") ~= nil;
+						else
+							return true;
+						end
+					elseif package.loaded["helpview"] and vim.bo[buffer].ft == "help" then
+						--- On help files when on normal
+						--- mode only show helpview signs.
+						if mode == "n" then
+							return string.match(name, "^helpview") ~= nil;
+						else
+							return true;
+						end
+					else
+						if vim.list_contains({ "i", "v", "V", "" }, mode) then
+							--- On visual mode only show git signs.
+							return string.match(name, "^gitsigns") ~= nil;
+						end
+
+						return true;
+					end
+				end
+			},
+			{
+				kind = "folds",
+
+				close_text = { "󱠂" },
+				close_hl = { "BarsFoldClose1", "BarsFoldClose2", "BarsFoldClose3", "BarsFoldClose4", "BarsFoldClose5", "BarsFoldClose6", },
+				open_text = { "󰌶" },
+				open_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+
+				scope_text = "│",
+				scope_end_text = "╰",
+				scope_merge_text = "├",
+
+				fill_text = " ",
+				fill_hl = "LineNr",
+
+				scope_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+				scope_end_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+				scope_merge_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+			},
+			{
+				kind = "empty",
+				width = 1,
+				hl = "LineNr"
+			},
+			{
+				kind = "lnum",
+				mode = 3,
+
+				click = function (_, window)
+					return window == vim.api.nvim_get_current_win();
+				end,
+
+				wrap_markers = "│",
+				virt_markers = "│",
+
+				wrap_hl = {
+					"BarsWrap1", "BarsWrap2", "BarsWrap3", "BarsWrap4", "BarsWrap5",
+				},
+				virt_hl = {
+					"BarsVirtual1", "BarsVirtual2", "BarsVirtual3", "BarsVirtual4", "BarsVirtual5",
+				},
+				hl = function ()
+					---@type string
+					local mode = vim.api.nvim_get_mode().mode;
+					local USE = gradient_map[mode] or gradient_map.default
+
+					return {
+						string.format(USE, 1),
+						"LineNr",
+					};
+				end,
+			},
+			{
+				kind = "border",
+				text = "▕",
+				hl = function ()
+					local _o = {};
+					---@type string
+					local mode = vim.api.nvim_get_mode().mode;
+					local USE = gradient_map[mode] or gradient_map.default
+
+					for g = 1, 7 do
+						table.insert(_o, string.format(USE, g));
+					end
+
+					return _o;
+				end
+			},
+			{
+				kind = "empty",
+				width = 1,
+				hl = "Normal"
+			},
+
+			---|fE
+		}
+	},
+
+	inspect_tree = {
+		---|fS
+
+		condition = function (buffer, window)
+			if vim.b[buffer].dev_base then
+				return true;
+			elseif vim.w[window].inspecttree_window then
+				return true;
+			end
+
+			return false;
+		end,
+
+		components = {
+			{
+				kind = "custom",
+				value = function (buffer)
+					local lnums = vim.b[buffer].injections or {};
+					local current = lnums[vim.v.lnum] or "LineNr";
+
+					return "%#" .. current .. "# ";
+				end
+			},
+		}
+
+		---|fE
+	},
+
+	terminal = {
+		---|fS
+
+		condition = function (buffer)
+			return vim.bo[buffer].bt == "terminal";
+		end,
+
+		components = {}
+
+		---|fE
+	}
+};
+```
 
 ### 🎨 Styles
 
 You can use various styles to easily change how the statuscolumn looks.
 
-```lua from: ../lua/bars/types/statuscolumn.lua class: statuscolumn.style
+```lua from: $STC class: statuscolumn.style
 --[[ Style for the `statuscolumn`. ]]
 ---@class statuscolumn.style
 ---
@@ -47,11 +232,138 @@ You can use various styles to easily change how the statuscolumn looks.
 ---@field components statuscolumn.component[] Components for this style.
 ```
 
+Example,
+
+```lua from: $TSTC field: statuscolumn.config.default
+default = {
+	components = {
+		---|fS
+
+		{
+			kind = "empty",
+			width = 1,
+
+			hl = "LineNr"
+		},
+		{
+			kind = "signs",
+			hl = "LineNr",
+
+			filter = function (buffer, namespaces, _, _, _, details)
+				---@type string
+				local mode = vim.api.nvim_get_mode().mode;
+				local name = namespaces[details.ns_id] or "";
+
+				if package.loaded["markview"] and vim.bo[buffer].ft == "markdown" then
+					--- On markdown files when on normal
+					--- mode only show markview signs.
+					if mode == "n" then
+						return string.match(name, "^markview") ~= nil;
+					else
+						return true;
+					end
+				elseif package.loaded["helpview"] and vim.bo[buffer].ft == "help" then
+					--- On help files when on normal
+					--- mode only show helpview signs.
+					if mode == "n" then
+						return string.match(name, "^helpview") ~= nil;
+					else
+						return true;
+					end
+				else
+					if vim.list_contains({ "i", "v", "V", "" }, mode) then
+						--- On visual mode only show git signs.
+						return string.match(name, "^gitsigns") ~= nil;
+					end
+
+					return true;
+				end
+			end
+		},
+		{
+			kind = "folds",
+
+			close_text = { "󱠂" },
+			close_hl = { "BarsFoldClose1", "BarsFoldClose2", "BarsFoldClose3", "BarsFoldClose4", "BarsFoldClose5", "BarsFoldClose6", },
+			open_text = { "󰌶" },
+			open_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+
+			scope_text = "│",
+			scope_end_text = "╰",
+			scope_merge_text = "├",
+
+			fill_text = " ",
+			fill_hl = "LineNr",
+
+			scope_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+			scope_end_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+			scope_merge_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+		},
+		{
+			kind = "empty",
+			width = 1,
+			hl = "LineNr"
+		},
+		{
+			kind = "lnum",
+			mode = 3,
+
+			click = function (_, window)
+				return window == vim.api.nvim_get_current_win();
+			end,
+
+			wrap_markers = "│",
+			virt_markers = "│",
+
+			wrap_hl = {
+				"BarsWrap1", "BarsWrap2", "BarsWrap3", "BarsWrap4", "BarsWrap5",
+			},
+			virt_hl = {
+				"BarsVirtual1", "BarsVirtual2", "BarsVirtual3", "BarsVirtual4", "BarsVirtual5",
+			},
+			hl = function ()
+				---@type string
+				local mode = vim.api.nvim_get_mode().mode;
+				local USE = gradient_map[mode] or gradient_map.default
+
+				return {
+					string.format(USE, 1),
+					"LineNr",
+				};
+			end,
+		},
+		{
+			kind = "border",
+			text = "▕",
+			hl = function ()
+				local _o = {};
+				---@type string
+				local mode = vim.api.nvim_get_mode().mode;
+				local USE = gradient_map[mode] or gradient_map.default
+
+				for g = 1, 7 do
+					table.insert(_o, string.format(USE, g));
+				end
+
+				return _o;
+			end
+		},
+		{
+			kind = "empty",
+			width = 1,
+			hl = "Normal"
+		},
+
+		---|fE
+	}
+},
+```
+
 ### 📦 Components
 
 Each style contains one or more components which can be any one of,
 
-```lua from: ../lua/bars/types/statuscolumn.lua alias: statuscolumn.component
+```lua from: $STC alias: statuscolumn.component
 ---@alias statuscolumn.component
 ---| statuscolumn.components.border Border.
 ---| statuscolumn.components.custom Custom text.
@@ -65,7 +377,7 @@ Each style contains one or more components which can be any one of,
 
 Shows a border. Can be configured to use a gradient instead of a solid border.
 
-```lua from: ../lua/bars/types/statuscolumn.lua class: statuscolumn.components.border
+```lua from: $STC class: statuscolumn.components.border
 --[[ Border. ]]
 ---@class statuscolumn.components.border
 ---
@@ -76,6 +388,27 @@ Shows a border. Can be configured to use a gradient instead of a solid border.
 ---@field hl? string | string[] Highlight group for the border. Can be a list to change the highlight group used for `n`th line relative to the current line..
 ```
 
+Example,
+
+```lua from: $TSTC field: statuscolumn.config.default.components[6]
+{
+	kind = "border",
+	text = "▕",
+	hl = function ()
+		local _o = {};
+		---@type string
+		local mode = vim.api.nvim_get_mode().mode;
+		local USE = gradient_map[mode] or gradient_map.default
+
+		for g = 1, 7 do
+			table.insert(_o, string.format(USE, g));
+		end
+
+		return _o;
+	end
+},
+```
+
 #### 🧩 Component: custom
 
 Shows some custom text.
@@ -84,7 +417,7 @@ Shows some custom text.
 > If the text's width changes frequently you should call `vim.api.nvim__redraw({ flush = true, statuscolumn = true })` whenever the width changes.
 > This is a Vim/Neovim behavior! Not a bug!
 
-```lua from: ../lua/bars/types/statuscolumn.lua class: statuscolumn.components.custom
+```lua from: $STC class: statuscolumn.components.custom
 --[[ Custom component. ]]
 ---@class statuscolumn.components.custom
 ---
@@ -96,11 +429,20 @@ Shows some custom text.
 ---| fun(buffer: integer, window: integer, statuscolumn: string): string
 ```
 
+Example,
+
+```lua
+{
+    kind = "custom",
+    value = "foo"
+}
+```
+
 #### 🧩 Component: empty
 
 Empty columns with a specific width.
 
-```lua from: ../lua/bars/types/statuscolumn.lua class: statuscolumn.components.empty
+```lua from: $STC class: statuscolumn.components.empty
 --[[ Empty column. ]]
 ---@class statuscolumn.components.empty
 ---
@@ -111,11 +453,22 @@ Empty columns with a specific width.
 ---@field hl? string Highlight group for this component.
 ```
 
+Example,
+
+```lua from: $TSTC field: statuscolumn.config.default.components[1]
+{
+	kind = "empty",
+	width = 1,
+
+	hl = "LineNr"
+},
+```
+
 #### 🧩 Component: folds
 
 Shows the folds.
 
-```lua from: ../lua/bars/types/statuscolumn.lua class: statuscolumn.components.folds
+```lua from: $STC class: statuscolumn.components.folds
 --[[ Fold column. ]]
 ---@class statuscolumn.components.folds
 ---
@@ -141,11 +494,35 @@ Shows the folds.
 ---@field fill_hl? string Highlight group for `fill_text`.
 ```
 
+Example,
+
+```lua from: $TSTC field: statuscolumn.config.default.components[3]
+{
+	kind = "folds",
+
+	close_text = { "󱠂" },
+	close_hl = { "BarsFoldClose1", "BarsFoldClose2", "BarsFoldClose3", "BarsFoldClose4", "BarsFoldClose5", "BarsFoldClose6", },
+	open_text = { "󰌶" },
+	open_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+
+	scope_text = "│",
+	scope_end_text = "╰",
+	scope_merge_text = "├",
+
+	fill_text = " ",
+	fill_hl = "LineNr",
+
+	scope_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+	scope_end_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+	scope_merge_hl = { "BarsFoldOpen1", "BarsFoldOpen2", "BarsFoldOpen3", "BarsFoldOpen4", "BarsFoldOpen5", "BarsFoldOpen6", },
+},
+```
+
 #### 🧩 Component: lnum
 
 Shows the line number.
 
-```lua from: ../lua/bars/types/statuscolumn.lua class: statuscolumn.components.lnum
+```lua from: $STC class: statuscolumn.components.lnum
 --[[ Line numbers. ]]
 ---@class statuscolumn.components.lnum
 ---
@@ -168,11 +545,44 @@ Shows the line number.
 ---@field hl? string | string[] | fun(buffer: integer, window: integer): ( string | string[] ) Highlight group for the line numbers. Can be a list to create a *gradient effect*(relative to current line).
 ```
 
+Example,
+
+```lua from: $TSTC field: statuscolumn.config.default.components[5]
+{
+	kind = "lnum",
+	mode = 3,
+
+	click = function (_, window)
+		return window == vim.api.nvim_get_current_win();
+	end,
+
+	wrap_markers = "│",
+	virt_markers = "│",
+
+	wrap_hl = {
+		"BarsWrap1", "BarsWrap2", "BarsWrap3", "BarsWrap4", "BarsWrap5",
+	},
+	virt_hl = {
+		"BarsVirtual1", "BarsVirtual2", "BarsVirtual3", "BarsVirtual4", "BarsVirtual5",
+	},
+	hl = function ()
+		---@type string
+		local mode = vim.api.nvim_get_mode().mode;
+		local USE = gradient_map[mode] or gradient_map.default
+
+		return {
+			string.format(USE, 1),
+			"LineNr",
+		};
+	end,
+},
+```
+
 #### 🧩 Component: signs
 
 Shows the signs optionally allows filtering which signs get shown.
 
-```lua from: ../lua/bars/types/statuscolumn.lua class: statuscolumn.components.signs
+```lua from: $STC class: statuscolumn.components.signs
 --[[ Sign column. ]]
 ---@class statuscolumn.components.signs
 ---
@@ -182,4 +592,88 @@ Shows the signs optionally allows filtering which signs get shown.
 ---@field filter? fun(buffer: integer, ns_map: table<integer, string>, ns: integer, row: integer, col: integer, extmark: table): boolean Filter for signs.
 ---@field hl? string Custom highlight group for the signs.
 ```
+
+Example,
+
+```lua from: $TSTC field: statuscolumn.config.default.components[2]
+{
+	kind = "signs",
+	hl = "LineNr",
+
+	filter = function (buffer, namespaces, _, _, _, details)
+		---@type string
+		local mode = vim.api.nvim_get_mode().mode;
+		local name = namespaces[details.ns_id] or "";
+
+		if package.loaded["markview"] and vim.bo[buffer].ft == "markdown" then
+			--- On markdown files when on normal
+			--- mode only show markview signs.
+			if mode == "n" then
+				return string.match(name, "^markview") ~= nil;
+			else
+				return true;
+			end
+		elseif package.loaded["helpview"] and vim.bo[buffer].ft == "help" then
+			--- On help files when on normal
+			--- mode only show helpview signs.
+			if mode == "n" then
+				return string.match(name, "^helpview") ~= nil;
+			else
+				return true;
+			end
+		else
+			if vim.list_contains({ "i", "v", "V", "" }, mode) then
+				--- On visual mode only show git signs.
+				return string.match(name, "^gitsigns") ~= nil;
+			end
+
+			return true;
+		end
+	end
+},
+```
+
+------
+
+## 💡 API
+
+You can access this module via,
+
+```lua
+local statuscolumn = require("bars.statuscolumn");
+```
+
+### 🧩 High level API
+
+The `statuscolumn` module has the following API functions.
+
++ `statuscolumn.setup(config)`, Updates configuration of the statuscolumn.
+
++ `statuscolumn.Start()`, Starts the module and attaches & enables custom statuscolumn for all **valid** windows.
++ `statuscolumn.Stop()`, Stops the module and detaches & disables custom statuscolumn for all **valid** windows.
+
++ `statuscolumn.Toggle()`, Toggles the custom statuscolumn for all **valid** windows.
++ `statuscolumn.Enable()`, Enables the custom statuscolumn for all **disabled** windows.
++ `statuscolumn.Disable()`, Disables the custom statuscolumn for all **enabled** windows.
+
++ `statuscolumn.toggle(window)`, Toggles the custom statuscolumn for `window`.
++ `statuscolumn.enable(window)`, Enables the custom statuscolumn for `window`(if it's valid & disabled).
++ `statuscolumn.disable(window)`, Disables the custom statuscolumn for `window`(if it's valid & disabled).
+
+### 🧩 Low level API
+
+- `statuscolumn.config`, Current configuration.
+- `statuscolumn.state`, Current configuration.
+
+```lua from: $TSTC var: statuscolumn.state
+statuscolumn.state = {
+	enable = true,
+	attached_windows = {}
+};
+```
+
+- `statuscolumn.attach(window)`, Attaches to window(doesn't check `ignore_filetypes`, `ignore_buftypes` & `condition`).
+- `statuscolumn.detach(window)`, Detaches from window.
+- `statuscolumn.update_style(window)`, Causes the statuscolumn style to be updated.
+    + `vim.w.bars_statuscolumn_style`, Statuscolumn style of the current window.
 
