@@ -34,7 +34,7 @@ The configuration table has the following structure.
 
 The default configuration is given below,
 
-```lua $TSTC: ../lua/bars/statuscolumn.lua, from: $TSTC var: statuscolumn.config
+```lua $TSTC: ../lua/bars/statuscolumn.lua, from: $TSTC field: statuscolumn.config
 statuscolumn.config = {
 	force_attach = {},
 
@@ -663,7 +663,7 @@ The `statuscolumn` module has the following API functions.
 ### 🧩 Low level API
 
 - `statuscolumn.config`, Current configuration.
-- `statuscolumn.state`, Current configuration.
+- `statuscolumn.state`, Current state.
 
 ```lua from: $TSTC var: statuscolumn.state
 statuscolumn.state = {
