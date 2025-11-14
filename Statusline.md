@@ -856,7 +856,7 @@ The `statusline` module has the following API functions.
 - `statusline.config`, Current configuration.
 - `statusline.state`, Current state.
 
-```lua from: $TSTL var: statusline.state
+```lua from: $TSTL field: statusline.state
 statusline.state = {
 	enable = true,
 	attached_windows = {}

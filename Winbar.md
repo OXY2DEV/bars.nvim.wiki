@@ -1219,8 +1219,23 @@ Each style contains one or more components which can be any one of,
 
 ```lua from: $STC alias: winbar.component
 ---@alias winbar.component
----| winbar.component.node Node hierarchy for the node under cursor.
----| winbar.component.path Path segments relative to `current working directory`.
+---| winbar.components.custom Custom text.
+---| winbar.components.node Node hierarchy for the node under cursor.
+---| winbar.components.path Path segments relative to `current working directory`.
+```
+
+#### 🧩 Component: custom
+
+Shows some custom text.
+
+```lua from: $STC class: winbar.components.custom
+--- Custom section for the winbar.
+---@class winbar.components.custom
+---
+---@field kind "custom"
+---@field condition? fun(buffer: integer, window: integer, winbar: string): boolean Condition for this component.
+---
+---@field value string | fun(buffer: integer, window: integer, winbar: string): string Text to show for this section.
 ```
 
 #### 🧩 Component: node
@@ -1228,14 +1243,20 @@ Each style contains one or more components which can be any one of,
 Shows the node hierarchy of the current node.
 
 ```lua from: $STC class: winbar.components.node
---[[ Border. ]]
----@class winbar.components.border
+--- Shows the current node's hierarchy.
+---@class winbar.components.node
 ---
----@field kind "border"
+---@field kind "node"
 ---@field condition? fun(buffer: integer, window: integer, winbar: string): boolean Condition for this component.
 ---
----@field text string | string[] Text to use for the border. Can be a list to change the character used for `n`th line relative to the current line..
----@field hl? string | string[] Highlight group for the border. Can be a list to change the highlight group used for `n`th line relative to the current line..
+---@field throttle? integer Update delay(in milliseconds).
+---@field depth? integer Maximum node depth.
+---
+---@field separator? string Separator between nodes.
+---@field separator_hl? string Highlight group for the separator.
+---
+---@field default node.language.opts Default configuration for languages.
+---@field [string] node.language.opts Configuration for language named `string`.
 ```
 
 Example,
@@ -1795,14 +1816,19 @@ Shows the path segments of the current file relative to the `current working dir
 > This is disabled if any `tree-sitter` parser(s) is attached to the buffer.
 
 ```lua from: $STC class: winbar.components.path
---[[ Border. ]]
----@class winbar.components.border
+--- Configuration for file path segment.
+---@class winbar.components.path
 ---
----@field kind "border"
+---@field kind "path"
 ---@field condition? fun(buffer: integer, window: integer, winbar: string): boolean Condition for this component.
 ---
----@field text string | string[] Text to use for the border. Can be a list to change the character used for `n`th line relative to the current line..
----@field hl? string | string[] Highlight group for the border. Can be a list to change the highlight group used for `n`th line relative to the current line..
+---@field throttle? integer Update delay(in milliseconds).
+---
+---@field separator? string Separator between path components.
+---@field separator_hl? string Highlight group for the separator.
+---
+---@field default winbar.section Default configuration for path segment.
+---@field [string] winbar.section Configuration for segments matching `string`.
 ```
 
 Example,
@@ -1866,7 +1892,7 @@ The `winbar` module has the following API functions.
 - `winbar.config`, Current configuration.
 - `winbar.state`, Current state.
 
-```lua from: $TSTC var: winbar.state
+```lua from: $TSTC field: winbar.state
 winbar.state = {
 	enable = true,
 	attached_windows = {}

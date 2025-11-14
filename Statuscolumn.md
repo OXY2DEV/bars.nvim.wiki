@@ -665,7 +665,7 @@ The `statuscolumn` module has the following API functions.
 - `statuscolumn.config`, Current configuration.
 - `statuscolumn.state`, Current state.
 
-```lua from: $TSTC var: statuscolumn.state
+```lua from: $TSTC field: statuscolumn.state
 statuscolumn.state = {
 	enable = true,
 	attached_windows = {}
