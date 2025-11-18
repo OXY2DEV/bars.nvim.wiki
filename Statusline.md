@@ -1,12 +1,49 @@
+<!--markdoc
+    {
+        "generic": {
+            "filename": "../doc/bars.nvim-statusline.txt",
+            "force_write": true,
+            "header": {
+                "desc": "Statuscolumn from `bars.nvim`.",
+                "tag": "bars.nvim-statusline.txt"
+            },
+            "toc": {
+                "entries": [
+                    { "text": "🧭 Configuration", "tag": "bars.nvim-statusline.config" },
+                    { "text": "💡 API", "tag": "bars.nvim-statusline.api" }
+                ]
+            }
+        },
+        "markdown": {
+            "link_url_modifiers": [
+            ],
+            "list_items": {
+                "marker_minus": "◆",
+                "marker_plus": "◇"
+            },
+            "tags": {
+                "Configuration$": [ "bars.nvim-statusline.config" ],
+                "💡 API$": [ "bars.nvim-statusline.api" ]
+            },
+            "tables": { "max_col_size": 60 }
+        }
+    }
+-->
+<!--markdoc_ignore_start-->
+
 # 🧩 Statusline
 
 <!-- Image -->
+
+<!--markdoc_ignore_end-->
 
 See the following files,
 
 - [../lua/bars/types/statusline.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/types/statusline.lua), for type definitions.
 - [../lua/bars/statusline.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/statusline.lua), for setup, commands etc.
 - [../lua/bars/components/statusline.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/components/statusline.lua), for components.
+
+<TOC/>
 
 ## 🧭 Configuration
 

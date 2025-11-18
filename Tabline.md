@@ -1,6 +1,41 @@
+<!--markdoc
+    {
+        "generic": {
+            "filename": "../doc/bars.nvim-tabline.txt",
+            "force_write": true,
+            "header": {
+                "desc": "Statuscolumn from `bars.nvim`.",
+                "tag": "bars.nvim-tabline.txt"
+            },
+            "toc": {
+                "entries": [
+                    { "text": "🧭 Configuration", "tag": "bars.nvim-tabline.config" },
+                    { "text": "💡 API", "tag": "bars.nvim-tabline.api" }
+                ]
+            }
+        },
+        "markdown": {
+            "link_url_modifiers": [
+            ],
+            "list_items": {
+                "marker_minus": "◆",
+                "marker_plus": "◇"
+            },
+            "tags": {
+                "Configuration$": [ "bars.nvim-tabline.config" ],
+                "💡 API$": [ "bars.nvim-tabline.api" ]
+            },
+            "tables": { "max_col_size": 60 }
+        }
+    }
+-->
+<!--markdoc_ignore_start-->
+
 # 🧩 Tabline
 
 <!-- Image -->
+
+<!--markdoc_ignore_end-->
 
 See the following files,
 

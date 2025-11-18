@@ -1,7 +1,42 @@
+<!--markdoc
+    {
+        "generic": {
+            "filename": "../doc/bars.nvim-winbar.txt",
+            "force_write": true,
+            "header": {
+                "desc": "Statuscolumn from `bars.nvim`.",
+                "tag": "bars.nvim-winbar.txt"
+            },
+            "toc": {
+                "entries": [
+                    { "text": "🧭 Configuration", "tag": "bars.nvim-winbar.config" },
+                    { "text": "💡 API", "tag": "bars.nvim-winbar.api" }
+                ]
+            }
+        },
+        "markdown": {
+            "link_url_modifiers": [
+            ],
+            "list_items": {
+                "marker_minus": "◆",
+                "marker_plus": "◇"
+            },
+            "tags": {
+                "Configuration$": [ "bars.nvim-winbar.config" ],
+                "💡 API$": [ "bars.nvim-winbar.api" ]
+            },
+            "tables": { "max_col_size": 60 }
+        }
+    }
+-->
+<!--markdoc_ignore_start-->
+
 # 🧩 Winbar
 
 <!-- Image -->
 
+
+<!--markdoc_ignore_end-->
 See the following files,
 
 - [../lua/bars/types/winbar.lua](https://github.com/OXY2DEV/bars.nvim/blob/main/lua/bars/types/winbar.lua), for type definitions.
