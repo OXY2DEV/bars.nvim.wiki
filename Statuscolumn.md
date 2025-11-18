@@ -712,5 +712,6 @@ statuscolumn.state = {
 - `statuscolumn.attach(window)`, Attaches to window(doesn't check `ignore_filetypes`, `ignore_buftypes` & `condition`).
 - `statuscolumn.detach(window)`, Detaches from window.
 - `statuscolumn.update_style(window)`, Causes the statuscolumn style to be updated.
-    + `vim.w.bars_statuscolumn_style`, Statuscolumn style of the current window.
+    + `vim.w.bars_statuscolumn_style`, **User defined** statuscolumn style of the current window.
+    + `vim.w._bars_statuscolumn_style`, **Calculated** statuscolumn style of the current window.
 
