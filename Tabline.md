@@ -33,7 +33,7 @@
 
 # 🧩 Tabline
 
-<!-- Image -->
+<img src="./images/bars.nvim-tabline_tabs.png">
 
 <!--markdoc_ignore_end-->
 

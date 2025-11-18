@@ -33,7 +33,9 @@
 
 # 🧩 Statusline
 
-<!-- Image -->
+<img src="./images/bars.nvim-statusline_regular.png">
+<img src="./images/bars.nvim-statusline_help.png">
+<img src="./images/bars.nvim-statusline_qf.png">
 
 <!--markdoc_ignore_end-->
 

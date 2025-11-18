@@ -33,7 +33,7 @@
 
 # 🧩 Statuscolumn
 
-<!-- Image -->
+<img src="./images/bars.nvim-statuscolumn.png">
 
 <!--markdoc_ignore_end-->
 

@@ -33,8 +33,8 @@
 
 # 🧩 Winbar
 
-<!-- Image -->
-
+<img src="./images/bars.nvim-winbar_node.png">
+<img src="./images/bars.nvim-winbar_path.png">
 
 <!--markdoc_ignore_end-->
 See the following files,
